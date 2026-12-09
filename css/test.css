@@ -1,0 +1,37 @@
+.grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(200px, 1fr));
+  column-gap: 1rem;
+}
+
+
+.grille .element,
+.grille .element:link,
+.grille .element:visited {
+  color: #2B1B17;          
+  text-decoration: none;
+}
+
+.grille .element {
+  display: block;
+  padding: 1rem;
+  border-bottom: 3px solid #C9A24B;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.grille .element:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #C9A24B;       
+}
+
+.grille .element:active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Onglet de la page en cours */
+.grille .element.actif {
+  font-weight: bold;
+  color: #6B1E2E;
+    border-bottom: 3px solid #6B1E2E;
+}
