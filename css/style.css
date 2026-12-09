@@ -1,7 +1,5 @@
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 img {
@@ -18,6 +16,13 @@ img {
   --or: #C9A24B;
   --encre: #2B1B17;
   --gris: #9A8A80;
+
+  /* Theme Bootstrap principal */
+  --bs-primary-base: #6B1E2E;
+  --bs-primary-bg: #6B1E2E;
+  --bs-primary-contrast: #F5E7E7;
+  --bs-primary-fg: #6B1E2E;
+  --bs-primary-border: #6B1E2E;
 }
 
 body {
@@ -60,10 +65,14 @@ main {
   padding: 24px;
 }
 
+/* Barre de navigation */
 .navigation {
   display: flex;
   justify-content: center;
+  align-items: center;
+  gap: 12px;
   padding: 1rem 0;
+  background-color: var(--creme);
 }
 
 .barre-navigation {
@@ -103,13 +112,31 @@ main {
   background: transparent;
 }
 
-.bouton,
-.bouton-contour {
+.bouton-langue {
+  padding: 8px 16px;
+  border: 2px solid var(--bordeaux);
+  border-radius: 999px;
+  background-color: var(--rose);
+  color: var(--bordeaux);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bouton-langue:hover {
+  background-color: var(--or);
+  border-color: var(--or);
+  color: var(--encre);
+}
+
+.btn-solid.theme-primary {
   display: inline-block;
   padding: 10px 22px;
   border: 2px solid var(--bordeaux);
   border-radius: 5px;
-  corner-shape: squircle;
+  background-color: var(--bordeaux);
+  color: var(--rose);
   font-family: inherit;
   font-size: 16px;
   text-decoration: none;
@@ -117,33 +144,25 @@ main {
   transition: background-color 0.2s;
 }
 
-.bouton {
-  background-color: var(--bordeaux);
-  color: var(--rose);
-}
-
-.bouton-contour {
-  background-color: transparent;
-  color: var(--bordeaux);
-}
-
-.bouton:hover,
-.bouton-contour:hover {
+.btn-solid.theme-primary:hover {
   background-color: var(--or);
   border-color: var(--or);
   color: var(--encre);
 }
 
+/* Pied de page */
 footer {
   background-color: var(--rose);
   padding: 16px;
   text-align: center;
+  margin-top: 32px;
 }
 
 footer p {
   margin: 0;
 }
 
+/* Page Accueil */
 .presentation {
   display: flex;
   align-items: center;
@@ -151,7 +170,6 @@ footer p {
   padding: 24px;
   background-color: var(--beige);
   border-radius: 60px;
-  corner-shape: squircle;
 }
 
 .photo-prenom {
@@ -217,7 +235,7 @@ footer p {
   left: -10px;
   font-family: "Herr Von Muellerhoff", cursive;
   font-size: 34px;
-  color: var(--encre);
+  color: #2B1B17;
   text-align: center;
   transform: rotate(10deg);
 }
@@ -227,7 +245,6 @@ footer p {
   padding: 24px;
   background-color: var(--bordeaux);
   border-radius: 40px;
-  corner-shape: squircle;
 }
 
 .boite-texte p {
@@ -241,17 +258,18 @@ footer p {
 }
 
 .etapes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  row-gap: 24px;
 }
 
 .etape {
-  padding: 24px;
   background-color: var(--blanc-casse);
+  border: none;
   border-left: 4px solid var(--bordeaux);
   border-radius: 25px;
-  corner-shape: squircle;
+}
+
+.etape .card-body {
+  padding: 24px;
 }
 
 .annee {
@@ -273,31 +291,36 @@ footer p {
   border-left: 3px solid var(--or);
 }
 
-.projets {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 20px;
-}
-
+/* Page Projets */
 .liste-projets {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
+  row-gap: 28px;
 }
 
 .carte-projet {
   width: 100%;
-  padding: 24px;
   background-color: var(--bordeaux);
+  border: none;
   border-radius: 40px;
-  corner-shape: squircle;
+  color: var(--rose);
 }
 
-.carte-projet h3,
+.carte-projet .card-body {
+  padding: 24px;
+}
+
+.carte-projet h2,
 .carte-projet p {
   color: var(--rose);
+}
+
+.carte-projet h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.technos {
+  font-size: 14px;
+  margin-bottom: 12px;
 }
 
 .description {
@@ -313,17 +336,16 @@ footer p {
   margin-top: 24px;
 }
 
+.carte-projet .btn-solid.theme-primary {
+  border-color: var(--or);
+}
+
 .bloc-centre {
-  margin-top: 24px;
+  margin-top: 32px;
   text-align: center;
 }
 
-.page-contact {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 48px;
-}
-
+/* Page Contact */
 .page-contact p {
   color: var(--encre);
 }
@@ -343,7 +365,6 @@ footer p {
   background-color: var(--blanc-casse);
   border: 1px solid var(--gris);
   border-radius: 12px;
-  corner-shape: squircle;
   color: var(--encre);
   font-weight: 700;
   text-decoration: none;
@@ -363,24 +384,17 @@ footer p {
 .formulaire {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
   padding: 32px;
   background-color: var(--blanc-casse);
   border: 1px solid var(--gris);
   border-radius: 12px;
-  corner-shape: squircle;
 }
 
 .deux-colonnes {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-}
-
-.champ {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
 .formulaire label,
@@ -398,23 +412,11 @@ footer p {
   border: none;
 }
 
-.formulaire input,
-.formulaire select,
-.formulaire textarea {
-  width: 100%;
-  padding: 10px 12px;
+.formulaire .form-control {
   border: 1px solid var(--gris);
   border-radius: 8px;
-  corner-shape: squircle;
   background-color: #FFFFFF;
-  font-family: inherit;
-  font-size: 15px;
   color: var(--encre);
-}
-
-.formulaire .choix input,
-.formulaire .defilement input {
-  width: auto;
 }
 
 .choix {
@@ -431,13 +433,12 @@ footer p {
 }
 
 .precision {
-  display: none;
   padding-left: 16px;
   border-left: 3px solid var(--or);
 }
 
-.formulaire:has(#autre:checked) .precision {
-  display: block;
+.cache {
+  display: none;
 }
 
 .discret {
@@ -453,7 +454,6 @@ footer p {
   padding: 8px;
   border: 1px solid var(--gris);
   border-radius: 8px;
-  corner-shape: squircle;
   background-color: var(--creme);
 }
 
@@ -470,9 +470,10 @@ footer p {
   margin: 0;
 }
 
+/* Adaptation mobile */
 @media (max-width: 768px) {
-  main {
-    padding: 16px;
+  .navigation {
+    flex-wrap: wrap;
   }
 
   .presentation {
@@ -484,25 +485,11 @@ footer p {
   .composition {
     width: 240px;
     height: 290px;
-  }
-
-  .etapes {
-    grid-template-columns: 1fr;
-  }
-
-  .projets {
-    flex-direction: column;
+    margin: 20px;
   }
 
   .carte-projet {
-    width: 100%;
     border-radius: 32px;
-    corner-shape: squircle;
-  }
-
-  .page-contact {
-    grid-template-columns: 1fr;
-    gap: 24px;
   }
 
   .formulaire {
